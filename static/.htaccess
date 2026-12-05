@@ -9,68 +9,80 @@ AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# --- Force https and non-www (same as the WordPress site) ---
-RewriteCond %{HTTPS} off [OR]
+# --- Preferred version: https://moldtesters407.com (https + non-www) ---
+# One single 301 hop for every variant:
+#   http://moldtesters407.com/x      -> https://moldtesters407.com/x
+#   http://www.moldtesters407.com/x  -> https://moldtesters407.com/x
+#   https://www.moldtesters407.com/x -> https://moldtesters407.com/x
+# X-Forwarded-Proto is checked too: Bluehost serves through an nginx proxy,
+# where %{HTTPS} alone can read "off" on secure requests and cause a loop.
 RewriteCond %{HTTP_HOST} ^www\. [NC]
-RewriteRule ^ https://moldtesters407.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://moldtesters407.com%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://moldtesters407.com%{REQUEST_URI} [R=301,L,NE]
+
+# --- Trailing slash (like WordPress): /contact-us -> /contact-us/ in one hop ---
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://moldtesters407.com/$1/ [R=301,L]
 
 # --- Old WordPress IDs (?p=123 / ?page_id=123) -> real URLs ---
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=53(?:&|$)
-RewriteRule ^$ /? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=111(?:&|$)
-RewriteRule ^$ /about-us/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/about-us/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=127(?:&|$)
-RewriteRule ^$ /contact-us/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/contact-us/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=25(?:&|$)
-RewriteRule ^$ /services/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/services/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=259(?:&|$)
-RewriteRule ^$ /mold-inspection-and-testing/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/mold-inspection-and-testing/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=272(?:&|$)
-RewriteRule ^$ /mold-removal-orlando/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/mold-removal-orlando/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=284(?:&|$)
-RewriteRule ^$ /water-damage-restoration-south-west-florida/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/water-damage-restoration-south-west-florida/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=314(?:&|$)
-RewriteRule ^$ /certifications-of-mold-testers-407/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/certifications-of-mold-testers-407/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=355(?:&|$)
-RewriteRule ^$ /our-team/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/our-team/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=404(?:&|$)
-RewriteRule ^$ /mold-testing-removal-pine-hills/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/mold-testing-removal-pine-hills/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=431(?:&|$)
-RewriteRule ^$ /mold-testing-removal-kissimmee/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/mold-testing-removal-kissimmee/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=442(?:&|$)
-RewriteRule ^$ /mold-testing-removal-sanford/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/mold-testing-removal-sanford/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=646(?:&|$)
-RewriteRule ^$ /cost-of-mold-testing/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/cost-of-mold-testing/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=652(?:&|$)
-RewriteRule ^$ /cost-of-mold-removal/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/cost-of-mold-removal/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=658(?:&|$)
-RewriteRule ^$ /post-remediation-verification-testing/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/post-remediation-verification-testing/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=737(?:&|$)
-RewriteRule ^$ /our-reviews-and-testimonials/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/our-reviews-and-testimonials/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=739(?:&|$)
-RewriteRule ^$ /signs-of-mold-exposure-and-illness/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/signs-of-mold-exposure-and-illness/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=753(?:&|$)
-RewriteRule ^$ /featured-in-the-media/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/featured-in-the-media/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=783(?:&|$)
-RewriteRule ^$ /indoor-air-quality-testing-orlando-fl/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/indoor-air-quality-testing-orlando-fl/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)cat=6(?:&|$)
-RewriteRule ^$ /category/mold/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/category/mold/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)author=2(?:&|$)
-RewriteRule ^$ /author/waseem/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/author/waseem/? [R=301,L]
 # WordPress search no longer exists
 RewriteCond %{QUERY_STRING} (?:^|&)s=
-RewriteRule ^$ /? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/? [R=301,L]
 
 # --- Old Yoast sitemaps -> new sitemap ---
-RewriteRule ^(post|page|category|author)-sitemap\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^(post|page|category|author)-sitemap\.xml$ https://moldtesters407.com/sitemap.xml [R=301,L]
 
 # --- RSS feeds and WordPress endpoints ---
-RewriteRule ^(.*/)?feed/?$ /$1 [R=301,L]
-RewriteRule ^comments/feed/?$ / [R=301,L]
+RewriteRule ^(.*/)?feed/?$ https://moldtesters407.com/$1 [R=301,L]
+RewriteRule ^comments/feed/?$ https://moldtesters407.com/ [R=301,L]
 RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json|wp-includes|wp-content/plugins|wp-content/themes)(/.*)?$ - [G,L]
 
 # --- Pagination of the blog (only one page exists) ---
-RewriteRule ^(blog|category/mold|author/waseem)/page/\d+/?$ /$1/ [R=301,L]
+RewriteRule ^(blog|category/mold|author/waseem)/page/\d+/?$ https://moldtesters407.com/$1/ [R=301,L]
 </IfModule>
 
 # ----------------------------------------------------------------------
