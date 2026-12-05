@@ -1,0 +1,121 @@
+# ======================================================================
+#  Mold Testers 407 - static site (Apache / Bluehost)
+# ======================================================================
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# --- Force https and non-www (same as the WordPress site) ---
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://moldtesters407.com%{REQUEST_URI} [R=301,L]
+
+# --- Old WordPress IDs (?p=123 / ?page_id=123) -> real URLs ---
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=53(?:&|$)
+RewriteRule ^$ /? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=111(?:&|$)
+RewriteRule ^$ /about-us/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=127(?:&|$)
+RewriteRule ^$ /contact-us/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=25(?:&|$)
+RewriteRule ^$ /services/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=259(?:&|$)
+RewriteRule ^$ /mold-inspection-and-testing/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=272(?:&|$)
+RewriteRule ^$ /mold-removal-orlando/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=284(?:&|$)
+RewriteRule ^$ /water-damage-restoration-south-west-florida/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=314(?:&|$)
+RewriteRule ^$ /certifications-of-mold-testers-407/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=355(?:&|$)
+RewriteRule ^$ /our-team/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=404(?:&|$)
+RewriteRule ^$ /mold-testing-removal-pine-hills/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=431(?:&|$)
+RewriteRule ^$ /mold-testing-removal-kissimmee/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=442(?:&|$)
+RewriteRule ^$ /mold-testing-removal-sanford/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=646(?:&|$)
+RewriteRule ^$ /cost-of-mold-testing/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=652(?:&|$)
+RewriteRule ^$ /cost-of-mold-removal/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=658(?:&|$)
+RewriteRule ^$ /post-remediation-verification-testing/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=737(?:&|$)
+RewriteRule ^$ /our-reviews-and-testimonials/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=739(?:&|$)
+RewriteRule ^$ /signs-of-mold-exposure-and-illness/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=753(?:&|$)
+RewriteRule ^$ /featured-in-the-media/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=783(?:&|$)
+RewriteRule ^$ /indoor-air-quality-testing-orlando-fl/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)cat=6(?:&|$)
+RewriteRule ^$ /category/mold/? [R=301,L]
+RewriteCond %{QUERY_STRING} (?:^|&)author=2(?:&|$)
+RewriteRule ^$ /author/waseem/? [R=301,L]
+# WordPress search no longer exists
+RewriteCond %{QUERY_STRING} (?:^|&)s=
+RewriteRule ^$ /? [R=301,L]
+
+# --- Old Yoast sitemaps -> new sitemap ---
+RewriteRule ^(post|page|category|author)-sitemap\.xml$ /sitemap.xml [R=301,L]
+
+# --- RSS feeds and WordPress endpoints ---
+RewriteRule ^(.*/)?feed/?$ /$1 [R=301,L]
+RewriteRule ^comments/feed/?$ / [R=301,L]
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json|wp-includes|wp-content/plugins|wp-content/themes)(/.*)?$ - [G,L]
+
+# --- Pagination of the blog (only one page exists) ---
+RewriteRule ^(blog|category/mold|author/waseem)/page/\d+/?$ /$1/ [R=301,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+#  Compression
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/xml text/xml image/svg+xml application/json text/plain
+</IfModule>
+
+# ----------------------------------------------------------------------
+#  Browser caching (CSS/JS use ?v= cache-busting, so long cache is safe)
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 1 month"
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType application/xml "access plus 1 hour"
+ExpiresByType text/xml "access plus 1 hour"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/gif "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType video/mp4 "access plus 1 year"
+</IfModule>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+# ----------------------------------------------------------------------
+#  Security headers
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Block hidden files (except .well-known)
+<IfModule mod_rewrite.c>
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>

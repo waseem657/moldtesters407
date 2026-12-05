@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://moldtesters407.com/sitemap_index.xml
