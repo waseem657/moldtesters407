@@ -5,6 +5,8 @@
 .el-nav-menu--main .el-nav-menu li:hover>ul,.el-nav-menu--main .el-nav-menu li:focus-within>ul{display:block}
 .el-nav-menu--main .el-nav-menu>li>ul{top:100%;left:0}
 .el-nav-menu--main .el-nav-menu ul{z-index:9999;background:#fff}
+/* Font Awesome replacement: <i class="fa-i"> keeps FA's box model, svg draws the glyph */
+.fa-i{display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto}
 .fa-icon{display:inline-block;height:1em;width:auto;fill:currentColor;vertical-align:-.125em;overflow:visible}
 .hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .form-msg{margin-top:14px;padding:12px 16px;border-radius:6px;font-size:15px;width:100%}

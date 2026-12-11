@@ -83,6 +83,10 @@ RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json|wp-includes|wp-content/
 
 # --- Pagination of the blog (only one page exists) ---
 RewriteRule ^(blog|category/mold|author/waseem)/page/\d+/?$ https://moldtesters407.com/$1/ [R=301,L]
+
+# Empty WordPress archives that existed (0 posts, not in sitemap) -> closest live page
+RewriteRule ^category/(inspection|prevention|quality|remediation|removal|uncategorized)(/.*)?$ https://moldtesters407.com/category/mold/ [R=301,L]
+RewriteRule ^author/paullutwin(/.*)?$ https://moldtesters407.com/author/waseem/ [R=301,L]
 </IfModule>
 
 # ----------------------------------------------------------------------
