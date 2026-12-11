@@ -100,6 +100,36 @@ def lastmod_of(html, src_file):
     return date.fromtimestamp(os.path.getmtime(src_file)).isoformat()
 
 
+def meta(html, key):
+    m = re.search(r'<meta content="([^"]*)" (?:name|property)="%s">' % re.escape(key), html) or \
+        re.search(r'<meta (?:name|property)="%s" content="([^"]*)">' % re.escape(key), html)
+    return m.group(1) if m else None
+
+
+def seo_fill(html, url, warnings):
+    """Add twitter:* tags from the Open Graph tags and flag missing SEO basics."""
+    if 'name="robots"' in html and 'noindex' in (meta(html, 'robots') or ''):
+        return html
+    add = []
+    for tw, og in (('twitter:title', 'og:title'), ('twitter:description', 'og:description'),
+                   ('twitter:image', 'og:image')):
+        if meta(html, tw) is None and meta(html, og) is not None:
+            add.append('<meta content="%s" name="%s">' % (meta(html, og), tw))
+    if meta(html, 'twitter:card') is None:
+        add.insert(0, '<meta content="summary_large_image" name="twitter:card">')
+    if add:
+        html = html.replace('</head>', '\n'.join(add) + '\n</head>', 1)
+    canon = re.search(r'<link rel="canonical" href="([^"]*)"', html)
+    checks = [('title', re.search(r'<title>[^<]+</title>', html)),
+              ('meta description', meta(html, 'description')),
+              ('canonical = %s%s' % (SITE, url), canon and canon.group(1) == SITE + url),
+              ('exactly one <h1>', len(re.findall(r'<h1[\s>]', html)) == 1)]
+    for what, ok in checks:
+        if not ok:
+            warnings.append('%s: missing/incorrect %s' % (url, what))
+    return html
+
+
 def main():
     # empty public/ (keep the folder itself, a preview server may be running in it)
     os.makedirs(OUT, exist_ok=True)
@@ -112,6 +142,7 @@ def main():
                 for f in os.listdir(PARTIALS) if f.endswith('.html')}
 
     sitemap = []
+    warnings = []
     count = 0
     for dirpath, _, files in os.walk(PAGES):
         for fn in sorted(files):
@@ -123,6 +154,8 @@ def main():
             html = include_partials(read(src_file), partials, rel)
             html = mark_current(html, url)
             html = bust(html)
+            if fn != '404.html':
+                html = seo_fill(html, url, warnings)
             write(os.path.join(OUT, rel), html)
             count += 1
             noindex = re.search(r'<meta[^>]*name="robots"[^>]*content="[^"]*noindex', html) or \
@@ -143,6 +176,8 @@ def main():
           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           '  <sitemap>\n    <loc>%s/sitemap.xml</loc>\n    <lastmod>%s</lastmod>\n  </sitemap>\n'
           '</sitemapindex>\n' % (SITE, newest))
+    for w in warnings:
+        print('  SEO WARNING', w)
     print('Built %d pages, %d in sitemap -> %s' % (count, len(sitemap), OUT))
 
 

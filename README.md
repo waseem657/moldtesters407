@@ -61,6 +61,15 @@ The menu appears twice in `header.html`: once for desktop and once for the mobil
 4. For ad-only pages that Google shouldn't index, set `<meta name="robots" content="noindex, follow">`.
    The build then leaves the page out of the sitemap.
 5. Run `python build.py` and upload `public/`.
+   The build adds the `twitter:` tags from the `og:` tags and prints `SEO WARNING` lines
+   when a page is missing a title, meta description, correct canonical or has more than one `<h1>`.
+
+### Heading rules
+
+- One `<h1>` per page (the main page title). Sections are `<h2>`, items inside a section `<h3>`. Don't skip levels.
+- Small labels above a heading ("Stage 01", "Price Overview", dates, prices) are not headings: use `<p>`.
+- To change a heading's level but keep its look, add `hx<original level>`, e.g. `<h2 class="hx3 ...">`
+  looks like an `<h3>`. For a `<p>` that should look like a heading, add `hx hx6` (or `hx5` and so on).
 
 ## Contact form (action needed)
 

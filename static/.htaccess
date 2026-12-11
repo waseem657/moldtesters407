@@ -9,6 +9,14 @@ AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# --- /index.html duplicates -> clean folder URL (/about-us/index.html -> /about-us/) ---
+RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
+RewriteRule ^ https://moldtesters407.com/%1 [R=301,L,NE]
+
+# --- Trailing slash (like WordPress): /contact-us -> /contact-us/ in one hop ---
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.*[^/])$ https://moldtesters407.com/$1/ [R=301,L]
+
 # --- Preferred version: https://moldtesters407.com (https + non-www) ---
 # One single 301 hop for every variant:
 #   http://moldtesters407.com/x      -> https://moldtesters407.com/x
@@ -21,10 +29,6 @@ RewriteRule ^ https://moldtesters407.com%{REQUEST_URI} [R=301,L,NE]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://moldtesters407.com%{REQUEST_URI} [R=301,L,NE]
-
-# --- Trailing slash (like WordPress): /contact-us -> /contact-us/ in one hop ---
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteRule ^(.*[^/])$ https://moldtesters407.com/$1/ [R=301,L]
 
 # --- Old WordPress IDs (?p=123 / ?page_id=123) -> real URLs ---
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=53(?:&|$)
