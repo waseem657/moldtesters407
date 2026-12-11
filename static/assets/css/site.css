@@ -25,3 +25,15 @@ form.is-sending{opacity:.6;pointer-events:none}
 :is(p,h1,h2,h3,h4,h5,h6):where(.hx4){font-size:1.5rem}
 :is(p,h1,h2,h3,h4,h5,h6):where(.hx5){font-size:1.25rem}
 :is(p,h1,h2,h3,h4,h5,h6):where(.hx6){font-size:1rem}
+.author-bio{max-width:720px;margin:12px 0 0;font-family:"Plus Jakarta Sans",Sans-serif;font-size:17px;line-height:1.6;color:#C9D6D3}
+.author-bio a{color:#72EF36;text-decoration:underline}
+.e-con>.el.page-intro,.page-intro{width:100%;max-width:760px;margin:16px auto 0;text-align:center}
+.page-intro p{max-width:760px;margin:0 auto;font-size:17px;line-height:1.6;color:#E6F0F1}
+.page-intro a{color:inherit;text-decoration:underline}
+/* In-text links: take the colour of the surrounding text and are underlined, so they read on light and dark sections.
+   Widgets with their own link colour (.ep-N .el.e-N a) are more specific and keep it. */
+main :is(p,li) a:not([class]){color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+main :is(p,li) a:not([class]):hover{opacity:.75}
+/* Reserve the Trustindex widget's height so the page doesn't jump when it loads (CLS) */
+.ti-wrap{min-height:484px}
+@media(min-width:768px){.ti-wrap{min-height:242px}}

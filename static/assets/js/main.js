@@ -61,6 +61,16 @@
     lazy.forEach(function (el) { el.classList.add('e-lazyloaded'); });
   }
 
+  /* ---------- Background videos: load only where they are visible (not on mobile, where they are hidden) ---------- */
+  var saveData = navigator.connection && navigator.connection.saveData;
+  document.querySelectorAll('video[data-src]').forEach(function (v) {
+    if (saveData || v.offsetParent === null) return;   // offsetParent is null inside a display:none container
+    v.src = v.getAttribute('data-src');
+    v.removeAttribute('data-src');
+    var p = v.play && v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+
   /* ---------- Entrance animations (only for content below the fold) ---------- */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var animated = document.querySelectorAll('[data-anim]');

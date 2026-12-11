@@ -100,6 +100,28 @@ def lastmod_of(html, src_file):
     return date.fromtimestamp(os.path.getmtime(src_file)).isoformat()
 
 
+# Font to preload: the main heading font of the page (1 file; more would compete with images on mobile).
+FONT_PRIORITY = [('Playfair Display', 'playfair-display'), ('Plus Jakarta Sans', 'plus-jakarta-sans'),
+                 ('Inter', 'inter'), ('Roboto', 'roboto')]
+
+
+def preload_fonts(html):
+    """Preload the upright woff2 of the main fonts the page's own CSS uses, so text doesn't
+    re-flow when the web font arrives (layout shift)."""
+    m = re.search(r'href="(/assets/css/pages/[^"?]+\.css)', html)
+    if not m or 'as="font"' in html:
+        return html
+    css = read(os.path.join(STATIC, m.group(1).lstrip('/')))
+    css = re.sub(r'@font-face\{[^}]*\}', '', css)
+    used = []
+    for family, file in FONT_PRIORITY:
+        if re.search(r'font-family:\s*["\']?%s["\']?\s*[,;}]' % re.escape(family), css):
+            used.append(file)
+    links = ''.join('<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/%s-normal.woff2" crossorigin>\n' % f
+                    for f in used[:1])
+    return html.replace('<link rel="stylesheet" href="/assets/css/site.css', links + '<link rel="stylesheet" href="/assets/css/site.css', 1)
+
+
 def meta(html, key):
     m = re.search(r'<meta content="([^"]*)" (?:name|property)="%s">' % re.escape(key), html) or \
         re.search(r'<meta (?:name|property)="%s" content="([^"]*)">' % re.escape(key), html)
@@ -153,6 +175,7 @@ def main():
             url = url_for(rel)
             html = include_partials(read(src_file), partials, rel)
             html = mark_current(html, url)
+            html = preload_fonts(html)
             html = bust(html)
             if fn != '404.html':
                 html = seo_fill(html, url, warnings)

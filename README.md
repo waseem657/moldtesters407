@@ -71,6 +71,22 @@ The menu appears twice in `header.html`: once for desktop and once for the mobil
 - To change a heading's level but keep its look, add `hx<original level>`, e.g. `<h2 class="hx3 ...">`
   looks like an `<h3>`. For a `<p>` that should look like a heading, add `hx hx6` (or `hx5` and so on).
 
+### Internal links
+
+Every page should link to 2–3 related pages from its body text (menu and footer links don't count).
+Use descriptive link text such as "mold inspection and testing", not "click here" or "learn more".
+
+### Page speed checklist
+
+- **Images**: save photos as WebP, about 70–80 quality and no wider than they are shown (max 1920px).
+  Existing images have optimized `*-opt.webp` copies next to the originals; use those in pages.
+  Keep the original JPG/PNG for `og:image` and the JSON-LD (social networks prefer them).
+- Add `loading="lazy"` to every image that is not visible without scrolling, and always keep `width`/`height`.
+  Images in the first screen must **not** be lazy; the main one can get `fetchpriority="high"`.
+- A hero background image in CSS: add `<link rel="preload" as="image" href="..." fetchpriority="high">` to the page.
+- The build preloads the main fonts of each page automatically (no layout shift when fonts arrive).
+- Check a page with PageSpeed Insights (https://pagespeed.web.dev/) after publishing.
+
 ## Contact form (action needed)
 
 The contact form at `/contact-us/` sends submissions through [Web3Forms](https://web3forms.com).
