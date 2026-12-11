@@ -17,6 +17,9 @@ RewriteRule ^ https://moldtesters407.com/%1 [R=301,L,NE]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.*[^/])$ https://moldtesters407.com/$1/ [R=301,L]
 
+# Removed page: /services/ -> home page (lists all services)
+RewriteRule ^services(/.*)?$ https://moldtesters407.com/ [R=301,L]
+
 # --- Preferred version: https://moldtesters407.com (https + non-www) ---
 # One single 301 hop for every variant:
 #   http://moldtesters407.com/x      -> https://moldtesters407.com/x
@@ -38,7 +41,7 @@ RewriteRule ^$ https://moldtesters407.com/about-us/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=127(?:&|$)
 RewriteRule ^$ https://moldtesters407.com/contact-us/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=25(?:&|$)
-RewriteRule ^$ https://moldtesters407.com/services/? [R=301,L]
+RewriteRule ^$ https://moldtesters407.com/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=259(?:&|$)
 RewriteRule ^$ https://moldtesters407.com/mold-inspection-and-testing/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)(?:p|page_id)=272(?:&|$)
