@@ -126,6 +126,8 @@ ExpiresByType video/mp4 "access plus 1 year"
 </IfModule>
 AddType font/woff2 .woff2
 AddType image/webp .webp
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
 
 # ----------------------------------------------------------------------
 #  Security headers
